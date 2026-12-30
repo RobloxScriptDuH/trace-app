@@ -155,4 +155,14 @@ $('saveBtn').onclick=saveProject;
 $('showSaved').onclick=async()=>{const panel=$('savedPanel');panel.style.display=panel.style.display==='block'?'none':'block';if(panel.style.display!=='block')return;try{const db=await openDB(),tx=db.transaction('projects','readonly'),req=tx.objectStore('projects').getAll();req.onsuccess=()=>{const list=$('savedList');list.innerHTML='';req.result.sort((a,b)=>b.created-a.created).forEach(p=>{const b=document.createElement('button');b.textContent='Open · '+p.name;b.onclick=()=>{originalBlob=p.blob;filter=p.filter;detail=p.detail;lineWeight=p.lineWeight;$('opacity').value=p.opacity;$('opacityValue').textContent=p.opacity+'%';showImage(URL.createObjectURL(p.blob));toast('Project opened')};list.appendChild(b)})}}catch(e){toast('Could not open saved projects')}};
 $('wakeBtn').onclick=async()=>{try{if(!('wakeLock'in navigator))return toast('Screen wake lock not supported in this browser');wakeLock=await navigator.wakeLock.request('screen');$('wakeBtn').classList.add('active');$('wakeBtn').textContent='Screen awake ✓';wakeLock.addEventListener('release',()=>{$('wakeBtn').classList.remove('active');$('wakeBtn').textContent='Keep screen awake'})}catch(e){toast('Screen wake lock unavailable')}}
 </script>
+<script>
+// Keep the installed app in sync with the latest GitHub Pages release.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then(registration => registration.update())
+      .catch(() => {});
+  });
+}
+</script>
 </body></html>
