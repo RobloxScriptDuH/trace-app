@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trace-v3';
+const CACHE_NAME = 'trace-v4';
 const APP_SHELL = [
   './',
   './index.html',
